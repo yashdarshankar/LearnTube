@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>LearnTube Speed</title>
+    <style>
+      :root {
+        --bg1: #0b0f1a;
+        --bg2: #0a1630;
+        --card: rgba(255, 255, 255, 0.06);
+        --stroke: rgba(255, 255, 255, 0.15);
+        --ink: #e7f0ff;
+        --muted: #94a3b8;
+        --neon: #7cfcff;
+        --accent: #8b5cf6;
+        --accent2: #22d3ee;
+        --ok: #22c55e;
+        --bad: #ef4444;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      /* Set a safe popup width so nothing gets cut */
+      body {
+        width: 360px;
+        max-width: 360px; /* ✨ key: fixed width inside Chrome popup */
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI,
+          Roboto, Arial;
+        color: var(--ink);
+        background: radial-gradient(
+            1000px 500px at -10% -10%,
+            #1b2a6b22 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            800px 500px at 120% 120%,
+            #00d4ff22 0%,
+            transparent 60%
+          ),
+          linear-gradient(120deg, var(--bg1), var(--bg2));
+      }
+      .wrap {
+        padding: 12px;
+        display: grid;
+        gap: 10px;
+      }
+
+      /* Header row with toggle on the right; never overflows */
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.04)
+        );
+        border: 1px solid var(--stroke);
+        backdrop-filter: blur(10px) saturate(140%);
+      }
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+      }
+      .pulse {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--neon);
+        box-shadow: 0 0 10px var(--neon), 0 0 24px var(--neon);
+        animation: throb 1.8s ease-in-out infinite;
+      }
+      @keyframes throb {
+        0%,
+        100% {
+          opacity: 0.6;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Compact button so it never gets cut */
+      .btn {
+        padding: 6px 10px;
+        border-radius: 10px;
+        border: 1px solid var(--stroke);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.1),
+          rgba(255, 255, 255, 0.06)
+        );
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .btn.neon {
+        border-color: transparent;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        color: #05121f;
+        font-weight: 700;
+        text-shadow: 0 1px 0 #ffffff55;
+      }
+
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.04)
+        );
+        border: 1px solid var(--stroke);
+        border-radius: 14px;
+        padding: 12px;
+        display: grid;
+        gap: 8px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        align-items: center;
+      }
+      .label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .value {
+        font-weight: 700;
+        font-size: 13px;
+      }
+      code {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2px 6px;
+        border-radius: 8px;
+      }
+
+      .controls {
+        display: grid;
+        gap: 8px;
+      }
+      .field {
+        display: grid;
+        grid-template-columns: 60px 1fr 58px;
+        gap: 8px;
+        align-items: center;
+      }
+      input[type="range"] {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        outline: none;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 999px;
+        background: #fff;
+        border: 2px solid var(--accent2);
+        box-shadow: 0 0 8px var(--accent2);
+      }
+      input[type="number"] {
+        background: var(--card);
+        color: var(--ink);
+        border: 1px solid var(--stroke);
+        border-radius: 10px;
+        padding: 6px 8px;
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .btnbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip {
+        border: 1px solid var(--stroke);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      .status {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .ok {
+        color: var(--ok);
+      }
+      .fail {
+        color: var(--bad);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="header">
+        <div class="title">
+          <div class="pulse"></div>
+          LEARNTUBE SPEEDd
+        </div>
+        <div style="display: flex; gap: 6px">
+          <button id="toggleCam" class="btn">Toggle Camera</button>
+          <button id="refresh" class="btn neon">Refresh</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <!-- <div class="row">
+          <div class="label">Backend URL</div>
+          <div class="value"><code id="url">http://127.0.0.1:5000</code></div>
+        </div> -->
+        <div class="row">
+          <div class="label">Backend speed</div>
+          <div id="backend" class="value">—</div>
+        </div>
+        <div class="row">
+          <div class="label">YouTube speed</div>
+          <div id="video" class="value">—</div>
+        </div>
+        <div class="row">
+          <div class="label">Camera</div>
+          <div id="camState" class="value">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label" style="margin-bottom: 6px">
+          Clamp Range (applied to backend speed)
+        </div>
+        <div class="controls">
+          <div class="field">
+            <div class="label">Min</div>
+            <input id="minRange" type="range" min="0.1" max="16" step="0.05" />
+            <input id="minNum" type="number" min="0.1" max="16" step="0.05" />
+          </div>
+          <div class="field">
+            <div class="label">Max</div>
+            <input id="maxRange" type="range" min="0.1" max="16" step="0.05" />
+            <input id="maxNum" type="number" min="0.1" max="16" step="0.05" />
+          </div>
+          <div class="btnbar">
+            <button class="chip" data-preset="0.5,1.25">0.5–1.25×</button>
+            <button class="chip" data-preset="0.75,1.5">0.75–1.5×</button>
+            <button class="chip" data-preset="1.0,2.0">1.0–2.0×</button>
+            <button class="chip" data-preset="0.9,1.3">0.9–1.3×</button>
+          </div>
+        </div>
+        <div class="status" id="status">waiting…</div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

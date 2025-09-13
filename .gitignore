@@ -1,0 +1,29 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Python
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.dist/
+build/
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Frontend (if any)
+node_modules/
+dist/
+build/
+coverage/
